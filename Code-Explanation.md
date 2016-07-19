@@ -14,4 +14,4 @@ I have made the Psuedo code XML-C++ like for easy reference.
   Functions without brackers are used to indicate the logic. No corresponding functions could be found in the ORB_SLAM library.
 
 ## Index of Psuedo Code
-  [Monocular Initialization](./Monocular-Initialization.md)  
+  [Monocular Initialization](Monocular-Initialization)  
