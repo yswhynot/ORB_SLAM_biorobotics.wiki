@@ -145,3 +145,21 @@ This is an XML-C++ like Psuedo Code for the Monocular Camera version.
 	}
 </KeyFrame>
 ```
+
+### Bundle Adjustment Optimizer
+```cpp
+<Optimizer>
+	GlobalBundleAdjustemnt() {
+		BundleAdjustment();
+	}
+
+	BundleAdjustment() {
+		g2o::SparseOptimizer optimizer;
+		g2o::OptimizationAlgorithmLevenberg();
+		set_verteces
+		set_edges
+		optimizer.optimize();
+		convert_all_data
+	}
+</Optimizer>
+```
