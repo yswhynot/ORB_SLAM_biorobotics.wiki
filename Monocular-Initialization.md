@@ -52,7 +52,15 @@ This is an XML-C++ like Psuedo Code for the Monocular Camera version.
 
 				Initializer();
 				CreateInitialMapMonocular() {
-					update_all
+					<KeyFrame> keyframe.ComputeBoW() </KeyFrame>
+					for(match in matches) {
+						<MapPoints>
+							MapPoints();
+							add_everything 
+							ComputeDistinctiveDescriptors();
+						</MapPoints>
+					}
+					<KeyFrame> keyframe.UpdateConnections() </KeyFrame>
 					<Optimizer> GlobalBundleAdjustemnt(iteration = 20); </Optimizer>
 				}
 			}
@@ -105,4 +113,35 @@ This is an XML-C++ like Psuedo Code for the Monocular Camera version.
 </Initializer>
 ```
 
+### Create and Update MapPoints
+```cpp
+<MapPoints>
+	MapPoints() {
+		normalize_with_cam_intrinsics
+	}
+</MapPoints>
+```
 
+### Update connection of KeyFrames
+```cpp
+<KeyFrame>
+	UpdateConnections() {
+		for(map_point in map_points) {
+			obs = map_point.GetObservations();
+			if(obs.see_this_mappoint)
+				count ++;
+		}
+
+		for(count in counts) {
+			if(count > threshold = 15)
+				AddConnection();
+		}
+		if(counts.is_empty)
+			max_count.AddConnection();
+
+		sort_to_create_spanning_tree
+		for(connection_pair in connection_pairs)
+			AddChild();
+	}
+</KeyFrame>
+```
