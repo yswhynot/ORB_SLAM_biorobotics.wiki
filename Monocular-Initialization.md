@@ -18,15 +18,7 @@ This is an XML-C++ like Psuedo Code for the Monocular Camera version.
 		<Tracking>
 			GrabImageMonocular() {
 				if(!initialized) {
-					mpIniORBextractor = new ORBextractor();
-					<ORBExtractor>
-						ORBextractor() {
-							resize_everything
-							factor = 1.0f / scaleFactor;
-							nDesiredFeaturesPerScale = nfeatures*(1 - factor)/(1 - pow(factor, nlevels));
-							do_ORB_settings
-						}
-					</ORBExtractor>
+					<ORBExtractor> mpIniORBextractor = new ORBextractor(); </ORBExtractor>
 				}
 				Track();
 			}
@@ -35,20 +27,7 @@ This is an XML-C++ like Psuedo Code for the Monocular Camera version.
 				if(!initialized) {
 					MonocularInitialization();
 				} else {
-					ORBmatcher matcher(nnratio = 0.9, checkOrientation = true);
-					<ORBMatcher>
-						SearchForInitialization() {
-							TH_LOW = 50;
-							HISTO_LENGTH = 30;
-							<Frame>
-								frame.GetFeaturesInArea() {
-									knn_top_2
-									match_orientation
-								}
-							</Frame>
-						}
-
-					</ORBMatcher>
+					
 				}
 			}
 
@@ -66,8 +45,64 @@ This is an XML-C++ like Psuedo Code for the Monocular Camera version.
 					}
 				}
 				</Frame>
+				<ORBMatcher> ORBmatcher matcher(nnratio = 0.9, checkOrientation = true); </ORBMatcher>
+
+				if(matcher_num < 100)
+					return
+
+				Initializer();
+				CreateInitialMapMonocular() {
+					update_all
+					<Optimizer> GlobalBundleAdjustemnt(iteration = 20); </Optimizer>
+				}
 			}
 		</Tracking>
 	}
 </System>
 ```
+
+## Detailed Algorithms
+### ORB Extraction
+```cpp
+<ORBExtractor>
+	ORBextractor() {
+		resize_everything
+		factor = 1.0f / scaleFactor;
+		nDesiredFeaturesPerScale = nfeatures*(1 - factor)/(1 - pow(factor, nlevels));
+		do_ORB_settings
+	}
+</ORBExtractor>
+```
+
+### ORB Matcher
+```cpp
+<ORBMatcher>
+	SearchForInitialization() {
+		TH_LOW = 50;
+		HISTO_LENGTH = 30;
+		<Frame>
+			frame.GetFeaturesInArea() {
+				knn_top_2
+				match_orientation
+			}
+		</Frame>
+	}
+</ORBMatcher>
+```
+
+### Initializer
+```cpp
+<Initializer>
+	Initialize() {
+		score_h = FindHomography();
+		score_f = FindFundamental();
+		score_r = score_h/(score_h + score_f);
+		if(score_r > 0.4)
+			return ReconstructH();
+		else 
+			return ReconstructF();
+	}
+</Initializer>
+```
+
+
