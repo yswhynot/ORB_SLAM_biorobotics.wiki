@@ -23,9 +23,10 @@ Details in *KeyFrame.h* and *KeyFrame.cc*
   1. More  than  20  frames  must  have  passed  from  the  last global relocalization  
   2. Local  mapping  is  idle,  or  more  than  20  frames  have passed from last keyframe insertion  
   3. Tracking points > 50  
-  4. Tracks less than 90% reference `KeyFrame` points  
+  4. Tracks less than 90% reference `KeyFrame` points
+
 ### Variables
-Key variables each `keyframe contains, other than in `Frame`:
+Key variables each `keyframe` contains, other than in `Frame`:
   * **Tracking variables**: KeyFrame fusing, tracking references, explained in [General Algorithm](General-Algorithm)  
   * **Local mapping variables**  
   * **Spanning Tree variables**: Loop and edges, parent and childrens  
