@@ -3,7 +3,7 @@ This page explains the data structures used in the ORB-SLAM.
 ## Frame
 Details in *Frame.h* and *Frame.cc*  
 `Frame` stores the information of each frame the camera captures.
-#### Variables
+### Variables
 Key variables each `Frame` contains:  
   * **Camera Intrinsics**: fx, fy, cx, cy, distortion coefficients
   * **Stereo parameters** (if not mono): Stereo baseline multiplied by fx, Stereo baseline in meters
@@ -13,6 +13,7 @@ Key variables each `Frame` contains:
   * **Descriptors**: Descriptors associated to keypoints
   * **Camera Pose**  
   * **Time Stamp**
+
 
 
 ## Key Frame
@@ -25,12 +26,13 @@ Details in *KeyFrame.h* and *KeyFrame.cc*
   3. Tracking points > 50  
   4. Tracks less than 90% reference `KeyFrame` points
 
-#### Variables
+### Variables
 Key variables each `keyframe` contains, other than in `Frame`:
   * **Tracking variables**: KeyFrame fusing, tracking references, explained in [General Algorithm](General-Algorithm)  
   * **Local mapping variables**  
   * **Spanning Tree variables**: Loop and edges, parent and childrens  
   * **Scale**: Relative scaling factors  
+
 
 
 ## Map Point
