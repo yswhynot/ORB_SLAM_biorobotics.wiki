@@ -1,4 +1,5 @@
 This is an XML-C++ like Psuedo Code for the Monocular Camera version.
+For instructions on reading this Pseudo Code please refer to [Code Explanation](Code Explanation)
 
 ```cpp
 <System>
