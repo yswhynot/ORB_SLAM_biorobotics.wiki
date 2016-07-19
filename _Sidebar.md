@@ -1,3 +1,5 @@
 # Contents
-1. [Home](Home)
-2. [Data Structure](Data-Structures)
+## [Home](Home)
+## [Data Structures](Data-Structures)
+## [Code Explanation](Code-Explanation)
++ [Monocular Initialization](Monocular-Initialization) 
