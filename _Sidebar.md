@@ -1,2 +1,2 @@
 1. [Home](Home)
-2. [Data Structure](Data-Structure)
+2. [Data Structure](Data-Structures)
