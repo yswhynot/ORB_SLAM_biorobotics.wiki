@@ -23,7 +23,7 @@ Details in *KeyFrame.h* and *KeyFrame.cc*
   1. More  than  20  frames  must  have  passed  from  the  last global relocalization  
   2. Local  mapping  is  idle,  or  more  than  20  frames  have passed from last keyframe insertion  
   3. Tracking points > 50  
-  4. Tracks less than 90% reference `KeyFrame` points
+  4. Tracks < 90% reference `KeyFrame` points
 
 ### Variables
 Key variables each `keyframe` contains, other than in `Frame`:
@@ -34,5 +34,15 @@ Key variables each `keyframe` contains, other than in `Frame`:
 
 
 ## Map Point
+Details in *MapPoint.h* and *MapPoint.cc*  
+`MapPoint` is the 3d-reconstructed feature points.  
+### Variables
+Key variables each `MapPoint` contains:
+  * **3d Position**: In world coordinate  
+  * **Observations**: KeyFrames and index of those that can observe the MapPoint  
+  * **View Direction**: Unit vector, the rays that join the point with the optical center of the keyframes that observe it
+  * **Descriptor**: The ORB descriptor those  hamming  distance  is minimum with respect to all other associated descriptors in the keyframes in which the point is observed
+  * **Reference KeyFrame**  
+  * **Min/Max Distance**: Min/max distances the MapPoint is observed  
 
 ## Map
