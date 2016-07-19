@@ -15,12 +15,11 @@ Key variables each `Frame` contains:
   * **Time Stamp**
 
 
-
 ## Key Frame
 Details in *KeyFrame.h* and *KeyFrame.cc*
 
 
-`KeyFrame` is selected from `Frame`s with the criteria:  
+`KeyFrame` is selected from `Frame` with the criteria:  
   1. More  than  20  frames  must  have  passed  from  the  last global relocalization  
   2. Local  mapping  is  idle,  or  more  than  20  frames  have passed from last keyframe insertion  
   3. Tracking points > 50  
@@ -32,7 +31,6 @@ Key variables each `keyframe` contains, other than in `Frame`:
   * **Local mapping variables**  
   * **Spanning Tree variables**: Loop and edges, parent and childrens  
   * **Scale**: Relative scaling factors  
-
 
 
 ## Map Point
