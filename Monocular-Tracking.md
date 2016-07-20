@@ -4,14 +4,14 @@ For instructions on reading this Pseudo Code please refer to [Code Explanation](
 ```cpp
 <Tracking>
 	Track() {
-	if(only_tracking) {
-		if(mVelocity.empty() || mCurrentFrame.mnId < mnLastRelocFrameId+2) {
-			TrackReferenceKeyFrame();
-		} else {
-			TrackWithMotionModel();
+		if(only_tracking) {
+			if(mVelocity.empty() || mCurrentFrame.mnId < mnLastRelocFrameId+2) {
+				TrackReferenceKeyFrame();
+			} else {
+				TrackWithMotionModel();
+			}
 		}
 	}
-}
 </Tracking>
 ```
 
