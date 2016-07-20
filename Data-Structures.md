@@ -45,4 +45,20 @@ Key variables each `MapPoint` contains:
   * **Reference KeyFrame**  
   * **Min/Max Distance**: Min/max distances the MapPoint is observed  
 
-## Map
+## Local Map
+Details in *LocalMapping.h* and *LocalMapping.cc*  
+`LocalMapping` is the local map handling keyframes and their connections.  
+### Variables
+Key variables each `LocalMappping` contains:  
+  * **Map**: Local map  
+  * **States**: All kinds of states and corresponding objects of loop closing, bundle adjustment, and KeyFrame states  
+
+## Loops
+Details in *LoopClosing.h* and *LoopClosing.cc*  
+`LoopClosing` stores varaibles and states of loop detection.  
+### Variables
+Key variables each `LoopClosing` contains:
+  * **Consistent Groups**: Stores the previous consistent groups for matching
+  * **Connected KeyFrames**
+  * **Map Points**: Current matched points and the loop map points
+  * **Bundle Adjustment**: States of the process of bundle adjustment

@@ -2,35 +2,68 @@ This is an XML-C++ like Psuedo Code for the Monocular Camera version.
 For instructions on reading this Pseudo Code please refer to [Code Explanation](Code Explanation)  
 ## Whole Tracking Process
 ```cpp
-<Tracking>
-	Track() {
-		CheckReplacedInLastFrame();
+<System>
+System() {
+	initialize_everything
+	run_3_threads
+	<LoopClosing>
+		LoopClosing::Run() {
+			while(1) {
+				if(CheckNewKeyFrames() && DetectLoop() && ComputeSim3())
+					CorrectLoop();
 
-		if(!only_tracking) {
-			if(state == OK) {
-				if(mVelocity.empty() || mCurrentFrame.mnId < mnLastRelocFrameId+2) {
-					TrackReferenceKeyFrame();
-				} else {
-					TrackWithMotionModel();
+				usleep(5000);
+			}
+		}
+	</LoopClosing>
+}
+
+
+TrackMonocular() {
+	<Tracking>
+	GrabImageMonocular() {
+		Track() {
+			CheckReplacedInLastFrame();
+
+			if(!only_tracking) {
+				if(state == OK) {
+					if(mVelocity.empty() || mCurrentFrame.mnId < mnLastRelocFrameId+2) {
+						TrackReferenceKeyFrame();
+					} else {
+						TrackWithMotionModel();
+					}
+				} else { Relocalization();}
+
+				TrackLocalMap();
+			} else {
+				Now I don't care about this only_tracking mode 
+				so I don't want to read this part
+			}
+
+			if(everything_good_till_now) {
+				velocity = current_motion * last_motion;
+				clean_and_delete_things
+
+				if(NeedNewKeyFrame()) {
+					CreateNewKeyFrame() {
+						set_reference_frame_to_this
+						insert_new_keyframe
+						update_everything
+					}
 				}
-			} else { Relocalization();}
+				discard_outliers
 
-			TrackLocalMap();
-		} else {
-			Now I don't care about this only_tracking mode 
-			so I don't want to read this part
+				if(state_lost && <Map> KeyFramesInMap() <=5 </Map>)
+					<System> Reset(); </System>
+
+				update_keyframes
+			}
+			update_and_insert_everything
 		}
-
-		if(everything_good_till_now) {
-			velocity = current_motion * last_motion;
-			clean_and_delete_things
-
-			if(NeedNewKeyFrame())
-				CreateNewKeyFrame();
-		}
-
 	}
-</Tracking>
+	</Tracking>
+}
+</System>
 ```
 
 ## Detailed Implementations
@@ -154,7 +187,63 @@ NeedNewKeyFrame() {
 	if(frame_passed < threashold)
 		return false;
 
-	
+	if(inlier_num < 0.25 * reference_keyframe_matches)
+		return false;
+
+	if(inlier_num > 0.9 * reference_keyframe_matches || inlier_num < 15)
+		return false;
+
+	if(local_mapping_idle)
+		return true;
+	else {
+		<LocalMapping> InterruptBA(); </LocalMapping>
+		if(<LocalMapping> KeyframesInQueue() < 3 </LocalMapping>)
+			return true;
+		else
+			return false;
+	}
 }
+
 </Tracking>
+```
+
+### Check Loop Closing
+```cpp
+<LoopClosing>
+DetectLoop() {
+	if(keyframe_num < 10 || passed_keyframes_since_last_loop_closing < 10)
+		return false;
+
+	compute_with_bag_of_words
+	<KeyFrameDatabase> candidate_keyframes = DetectLoopCandidates(); </KeyFrameDatabase>
+	if(candidate_keyframes.empty)
+		return false;
+
+	for(candidate_keyframe_group in candidate_keyframe_groups) {
+		if(candidate_keyframe_group == consistant_group in consistant_groups)
+			if(consistent_group_not_marked) {
+				insert_consistent_group
+				avoid_same_group_>_1
+			}
+			if(consistency > threshold) {
+				insert_keyframe
+				avoid_same_candidate_>_1
+			}
+	}
+	if(no_consistent_group_found) {
+		insert_new_group
+	}
+	update_everything
+}
+</LoopClosing>
+```
+
+### Correct and Fuse Loops
+```cpp
+<LoopClosing>
+CorrectLoop() {
+	stop_global_bundle_adjustment_if_there_is
+	<KeyFrame> connected_keyframes = GetVectorCovisibleKeyFrames(); </KeyFrame>
+}
+</LoopClosing>
 ```
