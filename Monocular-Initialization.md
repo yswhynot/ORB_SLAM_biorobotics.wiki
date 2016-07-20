@@ -1,5 +1,6 @@
 This is an XML-C++ like Psuedo Code for the Monocular Camera version.  
-For instructions on reading this Pseudo Code please refer to [Code Explanation](Code Explanation)
+For instructions on reading this Pseudo Code please refer to [Code Explanation](Code Explanation)  
+## Whole Initialization Process
 
 ```cpp
 <System>
@@ -80,7 +81,7 @@ For instructions on reading this Pseudo Code please refer to [Code Explanation](
 </System>
 ```
 
-## Detailed Algorithms
+## Detailed Implementations
 ### ORB Extraction
 ```cpp
 <ORBExtractor>
