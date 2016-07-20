@@ -238,12 +238,30 @@ DetectLoop() {
 </LoopClosing>
 ```
 
-### Correct and Fuse Loops
+### Correct and Fuse Loop
 ```cpp
 <LoopClosing>
 CorrectLoop() {
 	stop_global_bundle_adjustment_if_there_is
 	<KeyFrame> connected_keyframes = GetVectorCovisibleKeyFrames(); </KeyFrame>
+	corrected_keyframe_poses = g2o::Sim3_corrected_keyframes
+
+	for(corrected_keyframe_pose in corrected_keyframe_poses) {
+		g2o::Sim3_correct_pose
+		project_with_uncorrected_pose
+		project_with_corrected_pose
+		<MapPoint> UpdateNormalAndDepth(); </MapPoint>
+		update_keyframe_poses
+	}
+
+	update_mappoints
+	SearchAndFuse() {
+		project_neighbor_mappoints_to_current
+		remove_duplicates
+	}
+	update_connections_and_covisibility_graph
+	<Optimizer> OptimizeEssentialGraph(); </Optimizer>
+	RunGlobalBundleAdjustment();
 }
 </LoopClosing>
 ```
