@@ -4,6 +4,7 @@ For instructions on reading this Pseudo Code please refer to [Code Explanation](
 ```cpp
 <Tracking>
 	Track() {
+		CheckReplacedInLastFrame();
 		if(only_tracking) {
 			if(mVelocity.empty() || mCurrentFrame.mnId < mnLastRelocFrameId+2) {
 				TrackReferenceKeyFrame();
@@ -27,8 +28,11 @@ For instructions on reading this Pseudo Code please refer to [Code Explanation](
 
 		if(nmatches < 15) return false;
 
+		<Frame> current_frame.SetPose(last_frame) </Frame>
+		Optimizer::PoseOptimization(current_frame);
+
 		discard_outliers
-		return (reference_current_matches > 10);
+		return (reference_current_matches >= 10);
 	}
 </Tracking>
 ```
@@ -38,8 +42,21 @@ For instructions on reading this Pseudo Code please refer to [Code Explanation](
 <Tracking>
 	TrackWithMotionModel() {
 		ORBmatcher matcher(0.9);
+		UpdateLastFrame() { if(MONO) return;}
 
-		UpdateLastFrame();
+		<Frame> current_frame.SetPose(velocity * last_frame.pose); </Frame>
+		<ORBMatcher>
+			nmatches = SearchByProjection(threshold = 15);
+			if(nmatches < 20)
+				nmatches = SearchByProjection(2 * threshold = 2 * 15);
+			if(nmatches < 20)
+				return;
+		</ORBMatcher>
+		
+		Optimizer::PoseOptimization(current_frame);
+
+		discard_outliers
+		return (reference_current_matches >= 10);
 	}
 </Tracking>
 ```
