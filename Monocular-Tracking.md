@@ -135,7 +135,26 @@ TrackLocalMap() {
 		UpdateLocalKeyFrames();
 		UpdateLocalPoints();
 	}
-	SearchLocalPoints();
+	SearchLocalPoints() {
+		project_points
+		check_visibility
+		search_with_matcher
+	}
+}
+</Tracking>
+```
+
+### New KeyFrame
+```cpp
+<Tracking>
+NeedNewKeyFrame() {
+	if(local_mapping_freezed)
+		return false;
+
+	if(frame_passed < threashold)
+		return false;
+
+	
 }
 </Tracking>
 ```
