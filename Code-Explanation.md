@@ -16,3 +16,6 @@ I have made the Psuedo code XML-C++ like for easy reference.
 ## Index of Psuedo Code
   [Monocular Initialization](Monocular-Initialization)    
   [Monocular Tracking](Monocular-Tracking)
+
+## Remarks
+Drawing and visualization related code are ignored in the explanation.

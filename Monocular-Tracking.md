@@ -21,6 +21,13 @@ For instructions on reading this Pseudo Code please refer to [Code Explanation](
 			so I don't want to read this part
 		}
 
+		if(everything_good_till_now) {
+			velocity = current_motion * last_motion;
+			clean_and_delete_things
+
+			if(NeedNewKeyFrame())
+				CreateNewKeyFrame();
+		}
 
 	}
 </Tracking>
@@ -122,4 +129,13 @@ Relocalization() {
 
 ### Track in Local Map
 ```cpp
+<Tracking>
+TrackLocalMap() {
+	UpdateLocalMap() {
+		UpdateLocalKeyFrames();
+		UpdateLocalPoints();
+	}
+	SearchLocalPoints();
+}
+</Tracking>
 ```
