@@ -7,6 +7,8 @@ The following diagram shows the relationship between the three threads: *Trackin
 
 
 A detailed diagram of the Tracking thread is shown here:  
-<img src="img/ORB_SLAM_tracking.png">
+<div align="center">
+	<img src="img/ORB_SLAM_tracking.png" />
+</div>
 <div align="center"> Tracking Thread Flowchart </div>
 Details could be found in the psuedo code of [Code Explanation](Code-Explanation) section.
