@@ -1,3 +1,12 @@
 The general algorithm of ORB-SLAM is explained in this section.  
 The following diagram shows the relationship between the three threads: *Tracking*, *Local Mapping*, and *Loop Closing*.  
+
+
 ![ORB SLAM System Overview](img/orb_slam_paper.png)
+-> System Overview (Taken from the [original paper](http://webdiis.unizar.es/~raulmur/MurMontielTardosTRO15.pdf)) <-
+
+
+A detailed diagram of the Tracking thread is shown here:  
+-> ![ORB SLAM Tracking thread](img/ORB_SLAM_tracking.png)
+-> Tracking Thread Flowchart <-
+Details could be found in the psuedo code of [Code Explanation](Code-Explanation) section.
