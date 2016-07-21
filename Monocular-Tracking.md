@@ -16,6 +16,20 @@ System() {
 			}
 		}
 	</LoopClosing>
+
+	<LoopMapping>
+		LoopMapping::Run() {
+			ProcessNewKeyFrame();
+			CreateNewMapPoints();
+			if(!CheckNewKeyFrames()) {
+				SearchInNeighbors();
+			}
+			if(!CheckNewKeyFrames() && !stopRequested() && KeyFramesInMap() > 2)
+				<Optimizer> LocalBundleAdjustment(); </Optimizer>
+
+			usleep(3000);
+		}
+	</LoopMapping>
 }
 
 
