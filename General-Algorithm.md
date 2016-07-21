@@ -3,7 +3,7 @@ The following diagram shows the relationship between the three threads: *Trackin
 
 
 ![ORB SLAM System Overview](img/orb_slam_paper.png)
-<div align="center"> System Overview (Taken from the <a href="http://webdiis.unizar.es/~raulmur/MurMontielTardosTRO15.pdf"> original paper </a>) </div><<br>
+<div align="center"> System Overview (Taken from the <a href="http://webdiis.unizar.es/~raulmur/MurMontielTardosTRO15.pdf"> original paper </a>) </div><<hr>
 
 A detailed diagram of the Tracking thread is shown here:  
 <div align="center">
