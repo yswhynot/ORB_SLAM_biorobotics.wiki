@@ -15,6 +15,7 @@ ORBextractor() {
 ```
 
 ### Intial Pose Estimation from last frame or Relocalisation
+Detailed initialization process could be found in the [Monocular Initialization](Monocular-Initialization) process.
 
 ### Track Local Map
 
