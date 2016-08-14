@@ -4,6 +4,15 @@ Regarding to the stucture diagram shown below:
 
 # Tracking
 ### Extract ORB
+In `ORBExtractor.cc`:
+```cpp
+ORBextractor() {
+    resize_everything
+    factor = 1.0f / scaleFactor;
+    nDesiredFeaturesPerScale = nfeatures*(1 - factor)/(1 - pow(factor, nlevels));
+    do_ORB_settings
+}
+```
 
 ### Intial Pose Estimation from last frame or Relocalisation
 
