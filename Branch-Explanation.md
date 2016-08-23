@@ -1,8 +1,12 @@
 Location of ORB_SLAM2:  
+```
 /home/yisha/Workspace/VO/ORB_SLAM2  
+```
 
 ROS version location:  
+```
 /home/yisha/Workspace/VO/ORB_SLAM2/Examples/ROS/ORB_SLAM2  
+```
 
 To run ROS version, add the directory to ros path by:
 ```
