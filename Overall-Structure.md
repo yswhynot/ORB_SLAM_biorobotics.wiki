@@ -48,23 +48,3 @@ NeedNewKeyFrame() {
 }
 ```
 
-# Local Mapping
-### KeyFrame Insertion
-
-
-### Recent MapPoints Culling
-
-### New Points Creation
-
-### Local BA
-
-### Local KeyFrames Culling
-
-# Loop Closing
-### Optimise Essential Graph
-
-### Loop Fusion
-
-### Compute Sim3
-
-### Candidates Detection
